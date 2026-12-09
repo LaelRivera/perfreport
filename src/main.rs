@@ -99,7 +99,6 @@ fn main() {
     println!("Done.");
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
