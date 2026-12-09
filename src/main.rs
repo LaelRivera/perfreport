@@ -98,3 +98,71 @@ fn main() {
     println!("Efficiency score   : {} / 100 ({})", score, rating(score));
     println!("Done.");
 }
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_perfect_score() {
+        let f = Findings {
+            mem_load: 50,
+            disk_used_pct: 50.0,
+        };
+        assert_eq!(compute_score(&f), 100);
+    }
+
+    #[test]
+    fn test_memory_warning() {
+        let f = Findings {
+            mem_load: 75,
+            disk_used_pct: 50.0,
+        };
+        assert_eq!(compute_score(&f), 90);
+    }
+
+    #[test]
+    fn test_high_memory_usage() {
+        let f = Findings {
+            mem_load: 90,
+            disk_used_pct: 50.0,
+        };
+        assert_eq!(compute_score(&f), 75);
+    }
+
+    #[test]
+    fn test_disk_warning() {
+        let f = Findings {
+            mem_load: 50,
+            disk_used_pct: 80.0,
+        };
+        assert_eq!(compute_score(&f), 90);
+    }
+
+    #[test]
+    fn test_high_disk_usage() {
+        let f = Findings {
+            mem_load: 50,
+            disk_used_pct: 95.0,
+        };
+        assert_eq!(compute_score(&f), 75);
+    }
+
+    #[test]
+    fn test_combined_warnings() {
+        let f = Findings {
+            mem_load: 90,
+            disk_used_pct: 95.0,
+        };
+        assert_eq!(compute_score(&f), 50);
+    }
+
+    #[test]
+    fn test_ratings() {
+        assert_eq!(rating(100), "GOOD");
+        assert_eq!(rating(85), "GOOD");
+        assert_eq!(rating(60), "FAIR");
+        assert_eq!(rating(59), "POOR");
+    }
+}
